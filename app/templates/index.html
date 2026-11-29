@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+      (() => {
+        const match = document.cookie.match(/(?:^|;\s*)useDarkMode=(true|false)(?:;|$)/);
+        const darkMode = match
+          ? match[1] === "true"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (!match) {
+          document.cookie = `useDarkMode=${darkMode}; Path=/; Max-Age=31536000; SameSite=Lax`;
+        }
+        document.documentElement.dataset.useDarkMode = darkMode;
+      })();
+    </script>
+    <title>{{ site_name }}</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page-bg: #fff;
+        --text: #202124;
+        --search-bg: #fff;
+        --search-border: #dfe1e5;
+        --icon: #9aa0a6;
+        --button-bg: #f8f9fa;
+        --button-border: #f8f9fa;
+        --button-hover-border: #dadce0;
+        --shadow: rgba(32, 33, 36, .28);
+      }
+      :root[data-use-dark-mode="true"] {
+        color-scheme: dark;
+        --page-bg: #202124;
+        --text: #e8eaed;
+        --search-bg: #303134;
+        --search-border: #5f6368;
+        --button-bg: #303134;
+        --button-border: #303134;
+        --button-hover-border: #5f6368;
+        --shadow: rgba(0, 0, 0, .5);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: var(--text);
+        background: var(--page-bg);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      main {
+        display: flex;
+        min-height: 100vh;
+        padding: 2rem 1.5rem 10rem;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      h1 {
+        margin: 0 0 2rem;
+        font-size: clamp(3.5rem, 10vw, 5.5rem);
+        font-weight: 500;
+        letter-spacing: -0.08em;
+        line-height: 1;
+      }
+      .search {
+        display: flex;
+        width: min(100%, 584px);
+        height: 46px;
+        padding: 0 1rem;
+        align-items: center;
+        border: 1px solid var(--search-border);
+        border-radius: 24px;
+        background: var(--search-bg);
+      }
+      .search:hover, .search:focus-within {
+        border-color: transparent;
+        box-shadow: 0 1px 6px var(--shadow);
+      }
+      .search svg { flex: 0 0 auto; fill: var(--icon); }
+      .search input {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        padding: 0 .75rem;
+        border: 0;
+        outline: 0;
+        color: var(--text);
+        background: transparent;
+        font: inherit;
+      }
+      button {
+        margin-top: 1.75rem;
+        padding: .7rem 1.25rem;
+        border: 1px solid var(--button-border);
+        border-radius: 12px;
+        color: var(--text);
+        background: var(--button-bg);
+        font: 14px Arial, Helvetica, sans-serif;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--button-hover-border);
+        box-shadow: 0 1px 1px var(--shadow);
+      }
+      .theme-control {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .theme-switch {
+        position: relative;
+        width: 36px;
+        height: 20px;
+        margin: 0;
+        appearance: none;
+        border-radius: 10px;
+        background: #5f6368;
+        cursor: pointer;
+      }
+      .theme-switch::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform .15s ease;
+      }
+      .theme-switch:checked { background: #1a73e8; }
+      .theme-switch:checked::before { transform: translateX(16px); }
+      .theme-switch:focus-visible {
+        outline: 2px solid #1a73e8;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <label class="theme-control">
+      <input id="theme-switch" class="theme-switch" type="checkbox" role="switch">
+      Dark mode
+    </label>
+    <main>
+      <h1>{{ site_name }}</h1>
+      <div class="search" role="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.5 3a6.5 6.5 0 1 0 3.98 11.65l5.43 5.44 1.42-1.42-5.44-5.43A6.5 6.5 0 0 0 9.5 3zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/>
+        </svg>
+        <input id="query" name="q" type="search" aria-label="Search" autocomplete="off" autofocus>
+      </div>
+      <button type="button">Search</button>
+    </main>
+    <script>
+      const themeSwitch = document.getElementById("theme-switch");
+
+      themeSwitch.checked = document.documentElement.dataset.useDarkMode === "true";
+      themeSwitch.addEventListener("change", () => {
+        const darkMode = themeSwitch.checked;
+        document.documentElement.dataset.useDarkMode = darkMode;
+        document.cookie = `useDarkMode=${darkMode}; Path=/; Max-Age=31536000; SameSite=Lax`;
+      });
+    </script>
+  </body>
+</html>
