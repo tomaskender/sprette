@@ -23,6 +23,24 @@ services:
         condition: service_healthy
     init: true
 
+  crawler:
+    build:
+      context: .
+    working_dir: /app
+    command: python -m crawler
+    volumes:
+      - .:/app
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    profiles:
+      - manual
+    init: true
+
   opensearch:
     image: opensearchproject/opensearch:2.19.1
     environment:
@@ -40,6 +58,17 @@ services:
       timeout: 5s
       retries: 12
       start_period: 30s
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.19.1
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    ports:
+      - "5601:5601"
+    depends_on:
+      opensearch:
+        condition: service_healthy
 
 volumes:
   opensearch-data:

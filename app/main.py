@@ -1,25 +1,19 @@
-import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
-from opensearchpy import OpenSearch
+from sprette.opensearch import close_opensearch_client, get_opensearch_client
 
 
-opensearch = OpenSearch(
-    hosts=[os.getenv("OPENSEARCH_URL", "http://localhost:9200")],
-    use_ssl=False,
-    verify_certs=False,
-    timeout=5,
-)
+opensearch = get_opensearch_client()
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     yield
-    opensearch.close()
+    close_opensearch_client()
 
 
 app = FastAPI(title="Sprette", lifespan=lifespan)

@@ -5,10 +5,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
+COPY pyproject.toml .
 COPY app ./app
+COPY crawler ./crawler
+COPY src ./src
+
+RUN pip install --no-cache-dir --only-binary=:all: .
 
 EXPOSE 8000
 
