@@ -29,6 +29,13 @@ def index(request: Request) -> HTMLResponse:
         context={"site_name": "Sprette"},
     )
 
+@app.get("/search", response_class=JSONResponse)
+def search(q: str) -> JSONResponse:
+    return JSONResponse(
+        content= {
+            "results": opensearch.search(index="wikipedia_index", q=q)
+        }
+    )
 
 @app.get("/api/health")
 def health() -> JSONResponse:
